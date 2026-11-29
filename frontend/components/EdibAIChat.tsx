@@ -15,6 +15,7 @@ import {
     BarChart3, FileSpreadsheet, Presentation, ChevronRight, ChevronLeft, Download, PieChart
 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { authenticatedFetch } from '@/lib/api-client';
 
 // Eddie Iridescent Animated Avatar (Pinterest Reference: https://pin.it/4Yl58WFhw)
 export function EddieAvatar({ size = 36, className = '', style }: { size?: number; className?: string; style?: React.CSSProperties }) {
@@ -153,11 +154,62 @@ export default function EdibAIChat() {
     const handleDownloadPPT = async () => {
         const toastId = toast.loading('Generating PowerPoint Executive Report...');
         try {
-            const { generateBusinessReportPPT } = await import('@/lib/pptGenerator');
-            await generateBusinessReportPPT(company, products, invoices, parties, expenses);
+            const response = await authenticatedFetch('/api/generate-ppt', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    company: { id: company?.id, name: company?.name },
+                    products: products.map(product => ({
+                        stockQty: product.stockQty,
+                        purchasePrice: product.purchasePrice,
+                        lowStockAlertQty: product.lowStockAlertQty,
+                    })),
+                    invoices: invoices.map(invoice => ({
+                        date: invoice.date,
+                        grandTotal: invoice.grandTotal,
+                    })),
+                    parties: parties.map(party => ({ balance: party.balance })),
+                    expenses: expenses.map(expense => ({
+                        date: expense.date,
+                        amount: expense.amount,
+                        category: expense.category,
+                    })),
+                }),
+            });
+
+            if (!response.ok) {
+                let message = 'Failed to generate PowerPoint report.';
+                try {
+                    const errorBody: unknown = await response.json();
+                    if (
+                        typeof errorBody === 'object' &&
+                        errorBody !== null &&
+                        'error' in errorBody &&
+                        typeof errorBody.error === 'string'
+                    ) {
+                        message = errorBody.error;
+                    }
+                } catch {
+                    // Keep the user-facing fallback for non-JSON error responses.
+                }
+                throw new Error(message);
+            }
+
+            const blob = await response.blob();
+            const objectUrl = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            const disposition = response.headers.get('content-disposition') || '';
+            const filename = disposition.match(/filename="([a-zA-Z0-9._-]+)"/)?.[1]
+                || 'Edibio_Executive_Report.pptx';
+            link.href = objectUrl;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
             toast.success('PowerPoint Executive Report downloaded!', { id: toastId });
-        } catch (err: any) {
-            toast.error(err?.message || 'Failed to generate PowerPoint report', { id: toastId });
+        } catch (err) {
+            toast.error(err instanceof Error ? err.message : 'Failed to generate PowerPoint report', { id: toastId });
         }
     };
 
