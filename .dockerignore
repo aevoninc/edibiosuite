@@ -1,0 +1,11 @@
+node_modules
+frontend/node_modules
+frontend/.next
+frontend/out
+.git
+.gitignore
+.env
+.env.*
+*.log
+frontend/release
+frontend/electron-src/out

@@ -1,0 +1,82 @@
+========================================================================
+EDIBIO APP — DEVELOPER INFORMATION, CHANGES & DEPLOYMENT SPECS
+========================================================================
+
+This file documents the restructuring changes, database connections, and hosting configuration metrics for developers working on the Billing application codebase.
+
+------------------------------------------------------------------------
+1. STRUCTURAL CHANGES (RESTACKING)
+------------------------------------------------------------------------
+- Root directory cleaned: Deleted unused log and compile output files.
+- Standalone maintenance scripts moved to backend/scripts/ to reduce clutter.
+- The project has been physically split into two main sections:
+  * frontend/ : Houses the Next.js runtime, UI layouts, components, public assets, Capacitor native wrappers, and Electron configuration.
+  * backend/  : Houses the database models and connection helpers (lib/) and utility scripts (scripts/).
+- Integrated "copy-backend.js": Since Next.js requires TypeScript imports to be local, this pre-build script copies Mongoose models from the backend directory to the frontend library directory prior to compilation.
+- Refactored package.json scripts to automate copying.
+
+------------------------------------------------------------------------
+2. GIT REPOSITORY
+------------------------------------------------------------------------
+- Git Provider: GitHub
+- Repository URL: https://github.com/MoAaqil/EDIBIO.git
+- Branch: master
+- Push Command: git push origin master
+
+------------------------------------------------------------------------
+3. VERCEL DEPLOYMENTS
+------------------------------------------------------------------------
+- Vercel Owner/Account: aaqils-projects-a143f353 (Aaqil's Projects)
+- Vercel Organization ID: team_42Rd98tkgxs3HUXfc7pHqxpF
+- Active Projects & Production URLs:
+  * Edibio ERP App: https://edibio-app.vercel.app
+  * Edibio Corporate Homepage: https://edibio-homepage.vercel.app
+  * EdiStore Marketplace: https://edistore-online.vercel.app
+
+------------------------------------------------------------------------
+4. DATABASE CONNECTION (MONGODB ATLAS)
+------------------------------------------------------------------------
+- MongoDB Atlas Host: cluster0.ornlhs8.mongodb.net
+- Connection Pooler Username: stored in deployment secrets
+- Connection String: removed; configure MONGODB_URI in the deployment environment
+- Databases:
+  * 'test' : Stores User, Company, Invoice, Party, Product, Expense schemas.
+  * 'edistore' : Stores EdistoreUser, Store, Product, Order, Review, Cart collections.
+- Database Alignment:
+  * edibio-app connects to 'test' by default, but routes EdiStore connections, catalog products, and order syncs directly to the 'edistore' database using Mongoose sub-connections (mongoose.connection.useDb('edistore')).
+  * edistore connects directly to 'edistore' database.
+
+------------------------------------------------------------------------
+5. LOCAL DEV & PORT SPEC
+------------------------------------------------------------------------
+- Ports:
+  * Edibio ERP App: 3000
+  * EdiStore Marketplace: 3001
+- Dev Commands:
+  * Edibio: cd edibio-app/frontend && npm run dev
+  * EdiStore: cd edistore/frontend && npm run dev
+  * Homepage: Open edibio-homepage/frontend/index.html in browser
+- Mobile Sync: cd frontend && $env:NEXT_PUBLIC_APK_BUILD="true" && npm run build && npx cap sync
+- Desktop Build: cd frontend && npm run electron:build
+
+------------------------------------------------------------------------
+6. RECENT UPDATE LOG (JULY 2026)
+------------------------------------------------------------------------
+- Fixed account switching synchronization bug on mobile devices by ensuring that `isHydrating` is reset to false upon store reset (logout), permitting subsequent user logins to fetch cloud data immediately.
+- Prevented race conditions that overwrite cloud database state with empty/stale local state by gating push synchronization until the first cloud pull completes successfully.
+- Resolved build failures on Vercel by modifying copy-backend scripts to preserve existing committed libraries and using fallback Firebase credentials during static page prerendering.
+- Modified `copy-backend.js` to preserve other local library files (like `edistore-models.ts` in `edibio-app`) during local compile copy procedures.
+- Implemented `/store/[slug]` page route in the marketplace to enable storefront catalog browsing (resolving 404 page error).
+- Implemented global CORS middleware in `edistore/frontend/middleware.ts` to allow cross-origin API operations from POS `edibio-app`.
+- Fixed POS catalog publish action inside `edibio-app/frontend/app/company/online-store/page.tsx` by routing POST requests to the dynamic storefront URL instead of local relative routes.
+- Harmonized local dev credentials in `edistore`'s `.env.local` with `edibio-app`'s Firebase Auth credentials.
+- Fixed the checkout page to post order details to MongoDB (`POST /api/orders`) rather than simulating placing the order, ensuring live synchronization of client checkout orders in the database.
+- Added a GET endpoint to `api/stores/[storeId]/route.ts` to allow looking up merchant stores directly by ID.
+- Re-styled the bottom footer logo (and mobile menu brand logo) in `edistore` to use the multi-color Google-inspired brand colors matching the header navbar.
+- Created a profile page for the admin portal at `/admin/profile` allowing super-users to view name, email, access roles, and platform permissions records.
+- Fixed the navbar checkout cart button to correctly navigate customers to the `/cart` page (the checkout cart page) when clicked.
+- Mapped Verified Custom Brand Domains on Vercel:
+  * Admin Portal: https://edibio-admin-app.vercel.app (and backup: https://edibio-suite-admin.vercel.app)
+  * Storefront Marketplace: https://edistore-aaqils-projects-a143f353.vercel.app (and aliases: https://edibio-store.vercel.app / https://edistore-edibio.vercel.app)
+- Dynamic Storefront URL: Replaced hardcoded localhost:3001 API endpoints in Edibio Online Store page with a dynamic utility resolving to https://edistore-aaqils-projects-a143f353.vercel.app in production, and falling back to localhost when running locally.
+- Real-Time MongoDB Database Connection: Aligned models so that Edibio billing app writes listings/read orders directly in the 'edistore' database, sharing the same live collections as the marketplace storefront app.

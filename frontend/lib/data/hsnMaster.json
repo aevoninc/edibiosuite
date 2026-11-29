@@ -1,0 +1,426 @@
+[
+  {
+    "hsnCode": "2202",
+    "description": "Waters, including mineral waters and aerated waters, containing added sugar or other sweetening matter or flavoured, and other non-alcoholic beverages (28% GST + 12% Compensation Cess = 40% effective rate)",
+    "gstRate": 40,
+    "categories": ["beverage", "drink", "soda", "carbonated", "cola"],
+    "keywords": ["coca cola", "pepsi", "sprite", "thums up", "fanta", "mirinda", "mountain dew", "limca", "red bull", "monster", "sting", "soft drink", "energy drink"],
+    "priority": 10
+  },
+  {
+    "hsnCode": "2009",
+    "description": "Fruit juices (including grape must) and vegetable juices, unfermented and not containing added spirit, whether or not containing added sugar or other sweetening matter",
+    "gstRate": 12,
+    "categories": ["beverage", "juice", "fruit", "nectar"],
+    "keywords": ["real juice", "tropicana", "paper boat", "b natural", "slice", "maaza", "frooti", "minute maid", "apple juice", "orange juice", "mango drink"],
+    "priority": 9
+  },
+  {
+    "hsnCode": "1905",
+    "description": "Bread, pastry, cakes, biscuits and other bakers' wares, whether or not containing cocoa; communion wafers, empty cachets of a kind suitable for pharmaceutical use, sealing wafers, rice paper and similar products",
+    "gstRate": 18,
+    "categories": ["biscuit", "cookie", "cake", "pastry", "wafer", "snack"],
+    "keywords": ["parle g", "britannia", "good day", "bourbon", "hide & seek", "oreo", "sunfeast", "marie gold", "mom's magic", "unibic", "dark fantasy", "krackjack", "monaco", "jim jam", "milano", "bakers", "cookies", "biscuit", "biscuits"],
+    "priority": 8
+  },
+  {
+    "hsnCode": "2106",
+    "description": "Food preparations not elsewhere specified or included",
+    "gstRate": 18,
+    "categories": ["snack", "namkeen", "chips", "crisps", "savory"],
+    "keywords": ["lays", "kurkure", "bingo", "doritos", "pringles", "haldiram", "bhujia", "moong dal", "mixture", "sev", "balaji", "yellow diamond", "mad angles", "uncle chipps", "takatak", "cheetos", "fun flips"],
+    "priority": 8
+  },
+  {
+    "hsnCode": "1902",
+    "description": "Pasta, whether or not cooked or stuffed (with meat or other substances) or otherwise prepared, such as spaghetti, macaroni, noodles, lasagne, gnocchi, ravioli, cannelloni; couscous, whether or not prepared",
+    "gstRate": 18,
+    "categories": ["noodle", "pasta", "macaroni", "spaghetti", "instant ramen"],
+    "keywords": ["maggi", "yippee", "top ramen", "wai wai", "ching's", "knoor", "nissin", "cup noodles", "bambino", "smith & jones", "sunfeast yippee"],
+    "priority": 7
+  },
+  {
+    "hsnCode": "0401",
+    "description": "Milk and cream, not concentrated nor containing added sugar or other sweetening matter",
+    "gstRate": 0,
+    "categories": ["milk", "dairy", "cream"],
+    "keywords": ["amul milk", "mother dairy milk", "nandini milk", "aavin", "heritage milk", "jersey milk", "milma", "cow milk", "buffalo milk", "toned milk", "full cream milk"],
+    "priority": 6
+  },
+  {
+    "hsnCode": "0402",
+    "description": "Milk and cream, concentrated or containing added sugar or other sweetening matter",
+    "gstRate": 5,
+    "categories": ["milk powder", "dairy", "condensed milk"],
+    "keywords": ["amulya", "everyday", "nestle milkmaid", "amul mithai mate", "dairy whitener", "milk powder", "condensed milk"],
+    "priority": 6
+  },
+  {
+    "hsnCode": "0406",
+    "description": "Cheese and curd",
+    "gstRate": 12,
+    "categories": ["cheese", "curd", "dairy", "paneer"],
+    "keywords": ["amul cheese", "britannia cheese", "mother dairy cheese", "gowardhan cheese", "mozzarella", "cheddar", "processed cheese", "cheese cubes", "cheese slices", "cheese spread"],
+    "priority": 6
+  },
+  {
+    "hsnCode": "0403",
+    "description": "Yogurt, buttermilk, curdled milk, sour milk and cream, kephir, etc.",
+    "gstRate": 5,
+    "categories": ["yogurt", "buttermilk", "curd", "dahi", "lassi", "dairy"],
+    "keywords": ["amul masti", "mother dairy dahi", "nestle dahi", "milky mist dahi", "epigamia", "yogurt", "buttermilk", "chaas", "lassi", "flavoured dahi", "shrikhand"],
+    "priority": 6
+  },
+  {
+    "hsnCode": "0405",
+    "description": "Butter and other fats and oils derived from milk; dairy spreads",
+    "gstRate": 12,
+    "categories": ["butter", "ghee", "dairy"],
+    "keywords": ["amul butter", "mother dairy butter", "britannia butter", "nandini butter", "amul ghee", "patanjali ghee", "gowardhan ghee", "aashirvaad ghee", "mother dairy ghee", "cow ghee", "buffalo ghee"],
+    "priority": 6
+  },
+  {
+    "hsnCode": "2105",
+    "description": "Ice cream and other edible ice, whether or not containing cocoa",
+    "gstRate": 18,
+    "categories": ["ice cream", "frozen dessert", "ice lolly", "sorbet"],
+    "keywords": ["kwality walls", "amul ice cream", "mother dairy ice cream", "havmor", "vadilal", "cream bell", "baskin robbins", "naturals", "cornetto", "magnum", "feast", "paddle pop"],
+    "priority": 6
+  },
+  {
+    "hsnCode": "1806",
+    "description": "Chocolate and other food preparations containing cocoa",
+    "gstRate": 18,
+    "categories": ["chocolate", "candy", "confectionery", "sweet", "cocoa"],
+    "keywords": ["cadbury", "dairy milk", "5 star", "perk", "munch", "kitkat", "snickers", "mars", "bounty", "twix", "galaxy", "milkybar", "ferrero rocher", "kinder", "nutella", "hershey", "toblerone", "lindt", "bournvita", "horlicks", "complan", "boost", "milo"],
+    "priority": 6
+  },
+  {
+    "hsnCode": "1704",
+    "description": "Sugar confectionery (including white chocolate), not containing cocoa",
+    "gstRate": 18,
+    "categories": ["candy", "toffee", "mint", "gum", "sweet", "confectionery"],
+    "keywords": ["melody", "mango bite", "pulse", "mentos", "center fresh", "center fruit", "happydent", "orbit", "boomer", "big babol", "alpenliebe", "kacha mango bite", "eclairs", "kopiko", "hajmola"],
+    "priority": 5
+  },
+  {
+    "hsnCode": "2101",
+    "description": "Extracts, essences and concentrates, of coffee, tea or mate and preparations",
+    "gstRate": 18,
+    "categories": ["coffee", "tea", "beverage", "instant"],
+    "keywords": ["nescafe", "bru", "tata grand", "sunrise", "davidof", "filter coffee", "instant coffee", "tata tea", "red label", "taj mahal", "tetley", "lipton", "green tea", "wagh bakri", "society tea", "brook bond"],
+    "priority": 7
+  },
+  {
+    "hsnCode": "0902",
+    "description": "Tea, whether or not flavoured",
+    "gstRate": 5,
+    "categories": ["tea"],
+    "keywords": ["tata tea", "red label", "taj mahal", "tetley", "lipton", "green tea", "wagh bakri", "society tea", "brook bond", "tea bags", "tea leaves"],
+    "priority": 6
+  },
+  {
+    "hsnCode": "0901",
+    "description": "Coffee, whether or not roasted or decaffeinated",
+    "gstRate": 5,
+    "categories": ["coffee", "beans", "roasted"],
+    "keywords": ["coffee beans", "roasted coffee", "ground coffee", "filter coffee powder", "cothas", "bayars", "lavazza"],
+    "priority": 6
+  },
+  {
+    "hsnCode": "1101",
+    "description": "Wheat or meslin flour",
+    "gstRate": 5,
+    "categories": ["flour", "atta", "grain"],
+    "keywords": ["aashirvaad", "pillsbury", "fortune atta", "nature fresh", "patanjali atta", "chakki atta", "wheat flour", "whole wheat", "maida", "sooji", "rava"],
+    "priority": 7
+  },
+  {
+    "hsnCode": "1006",
+    "description": "Rice",
+    "gstRate": 5,
+    "categories": ["rice", "grain"],
+    "keywords": ["basmati", "india gate", "daawat", "kohinoor", "fortune rice", "sona masoori", "raw rice", "boiled rice", "brown rice"],
+    "priority": 7
+  },
+  {
+    "hsnCode": "0713",
+    "description": "Dried leguminous vegetables, shelled, whether or not skinned or split",
+    "gstRate": 5,
+    "categories": ["dal", "pulses", "lentils", "legumes", "beans"],
+    "keywords": ["tata sampann", "fortune dal", "moong dal", "toor dal", "chana dal", "masoor dal", "urad dal", "rajma", "chole", "kabuli chana", "green gram", "black gram"],
+    "priority": 7
+  },
+  {
+    "hsnCode": "1507",
+    "description": "Soya-bean oil and its fractions, whether or not refined, but not chemically modified",
+    "gstRate": 5,
+    "categories": ["oil", "cooking oil", "edible oil", "vegetable oil"],
+    "keywords": ["fortune soya", "nutrela", "soya oil", "soyabean oil"],
+    "priority": 6
+  },
+  {
+    "hsnCode": "1512",
+    "description": "Sunflower-seed, safflower or cotton-seed oil",
+    "gstRate": 5,
+    "categories": ["oil", "cooking oil", "edible oil", "sunflower oil"],
+    "keywords": ["fortune sunflower", "saffola", "sun drop", "gemini", "gold drop", "sunflower oil", "refined oil"],
+    "priority": 6
+  },
+  {
+    "hsnCode": "1508",
+    "description": "Ground-nut oil and its fractions",
+    "gstRate": 5,
+    "categories": ["oil", "cooking oil", "edible oil", "groundnut oil"],
+    "keywords": ["fortune groundnut", "dhara", "idhyam", "groundnut oil", "peanut oil"],
+    "priority": 6
+  },
+  {
+    "hsnCode": "1513",
+    "description": "Coconut (copra), palm kernel or babassu oil",
+    "gstRate": 5,
+    "categories": ["oil", "cooking oil", "coconut oil"],
+    "keywords": ["parachute", "klf", "vvd", "coconut oil", "hair oil"],
+    "priority": 6
+  },
+  {
+    "hsnCode": "0904",
+    "description": "Pepper of the genus Piper; dried or crushed or ground fruits of the genus Capsicum or of the genus Pimenta",
+    "gstRate": 5,
+    "categories": ["spice", "masala", "condiment"],
+    "keywords": ["black pepper", "chilli powder", "red chilli", "kashmiri chilli", "white pepper", "paprika"],
+    "priority": 6
+  },
+  {
+    "hsnCode": "0910",
+    "description": "Ginger, saffron, turmeric (curcuma), thyme, bay leaves, curry and other spices",
+    "gstRate": 5,
+    "categories": ["spice", "masala", "condiment"],
+    "keywords": ["turmeric", "haldi", "ginger powder", "saffron", "kesar", "coriander powder", "cumin powder", "jeera powder", "garam masala", "meat masala", "chicken masala", "sabji masala", "chole masala", "pav bhaji masala", "mdh", "everest", "catch", "suhana", "eastern", "achi"],
+    "priority": 6
+  },
+  {
+    "hsnCode": "2501",
+    "description": "Salt (including table salt and denatured salt)",
+    "gstRate": 0,
+    "categories": ["salt", "condiment"],
+    "keywords": ["tata salt", "aashirvaad salt", "catch salt", "nirma salt", "table salt", "rock salt", "black salt", "sendha namak"],
+    "priority": 7
+  },
+  {
+    "hsnCode": "1701",
+    "description": "Cane or beet sugar and chemically pure sucrose, in solid form",
+    "gstRate": 5,
+    "categories": ["sugar", "sweetener"],
+    "keywords": ["madhur sugar", "parry's sugar", "tata sugar", "white sugar", "cane sugar", "raw sugar", "brown sugar", "jaggery", "gud"],
+    "priority": 7
+  },
+  {
+    "hsnCode": "2103",
+    "description": "Sauces and preparations therefor; mixed condiments and mixed seasonings; mustard flour and meal and prepared mustard",
+    "gstRate": 12,
+    "categories": ["sauce", "ketchup", "condiment", "paste", "spread", "mayonnaise"],
+    "keywords": ["kissan", "maggi sauce", "heinz", "del monte", "ching's secret", "soy sauce", "chilli sauce", "tomato ketchup", "pasta sauce", "pizza sauce", "schezwan", "mayonnaise", "veeba", "funfoods", "dr oetker", "mustard sauce", "tabasco"],
+    "priority": 6
+  },
+  {
+    "hsnCode": "2001",
+    "description": "Vegetables, fruit, nuts and other edible parts of plants, prepared or preserved by vinegar or acetic acid",
+    "gstRate": 12,
+    "categories": ["pickle", "achar", "condiment"],
+    "keywords": ["mother's recipe", "pravin", "nilons", "priya", "bedekar", "mango pickle", "lemon pickle", "mixed pickle", "garlic pickle", "achar"],
+    "priority": 6
+  },
+  {
+    "hsnCode": "3305",
+    "description": "Preparations for use on the hair",
+    "gstRate": 18,
+    "categories": ["shampoo", "conditioner", "hair", "personal care", "toiletries"],
+    "keywords": ["sunsilk", "clinic plus", "head & shoulders", "dove", "pantene", "tresemme", "l'oreal", "himalaya", "vatika", "bajaj almond", "navratna", "hair oil", "hair gel", "hair color", "garnier", "gillette"],
+    "priority": 6
+  },
+  {
+    "hsnCode": "3401",
+    "description": "Soap; organic surface-active products and preparations for use as soap",
+    "gstRate": 18,
+    "categories": ["soap", "body wash", "bath", "personal care", "toiletries"],
+    "keywords": ["lifebuoy", "lux", "dettol", "pears", "cinthol", "santoor", "godrej", "fiama", "dove", "nivea", "body wash", "shower gel", "hand wash", "savlon"],
+    "priority": 6
+  },
+  {
+    "hsnCode": "3306",
+    "description": "Preparations for oral or dental hygiene, including denture fixative pastes and powders; yarn used to clean between the teeth (dental floss)",
+    "gstRate": 18,
+    "categories": ["toothpaste", "toothbrush", "mouthwash", "dental", "oral care", "personal care"],
+    "keywords": ["colgate", "pepsodent", "close up", "sensodyne", "patanjali dant kanti", "dabur red", "meswak", "oral-b", "listerine", "mouthwash", "dental floss"],
+    "priority": 6
+  },
+  {
+    "hsnCode": "3304",
+    "description": "Beauty or make-up preparations and preparations for the care of the skin (other than medicaments), including sunscreen or sun tan preparations; manicure or pedicure preparations",
+    "gstRate": 18,
+    "categories": ["cream", "lotion", "moisturizer", "skincare", "cosmetics", "makeup", "beauty", "personal care"],
+    "keywords": ["fair & lovely", "glow & lovely", "ponds", "lakme", "olay", "nivea", "vaseline", "himalaya", "biotique", "plum", "mccaffeine", "mamaearth", "face wash", "body lotion", "sunscreen", "lipstick", "nail polish", "compact", "foundation", "talcum powder"],
+    "priority": 5
+  },
+  {
+    "hsnCode": "3307",
+    "description": "Pre-shave, shaving or after-shave preparations, personal deodorants, bath preparations, depilatories and other perfumery, cosmetic or toilet preparations",
+    "gstRate": 18,
+    "categories": ["deodorant", "perfume", "shaving", "cologne", "personal care"],
+    "keywords": ["axe", "fog", "engage", "wild stone", "nivea deo", "dove deo", "park avenue", "old spice", "gillette", "shaving cream", "shaving foam", "after shave", "perfume", "body spray", "talc"],
+    "priority": 5
+  },
+  {
+    "hsnCode": "3402",
+    "description": "Organic surface-active agents (other than soap); surface-active preparations, washing preparations (including auxiliary washing preparations) and cleaning preparations",
+    "gstRate": 18,
+    "categories": ["detergent", "washing powder", "bar", "liquid", "cleaning", "household", "fabric care"],
+    "keywords": ["surf excel", "tide", "ariel", "rin", "wheel", "ghari", "mr white", "nirma", "comfort", "vanish", "uzala", "detergent powder", "detergent bar", "liquid detergent", "fabric conditioner", "dura clean", "vim", "exo", "pril"],
+    "priority": 6
+  },
+  {
+    "hsnCode": "3402",
+    "description": "Cleaning preparations",
+    "gstRate": 18,
+    "categories": ["cleaner", "surface cleaner", "toilet cleaner", "floor cleaner", "household"],
+    "keywords": ["harpic", "lizol", "colin", "domex", "mr muscle", "dettol liquid", "floor cleaner", "glass cleaner", "toilet cleaner", "bathroom cleaner", "dishwash liquid", "dishwash bar"],
+    "priority": 6
+  },
+  {
+    "hsnCode": "4818",
+    "description": "Toilet paper and similar paper, cellulose wadding or webs of cellulose fibres, of a kind used for household or sanitary purposes, in rolls of a width not exceeding 36 cm, or cut to size or shape; handkerchiefs, cleansing tissues, towels, tablecloths",
+    "gstRate": 18,
+    "categories": ["tissue", "paper", "toilet roll", "napkin", "wipes", "household"],
+    "keywords": ["origami", "pudumjee", "selpak", "tempo", "kleenex", "facial tissue", "toilet paper", "kitchen towel", "paper napkin", "wet wipes", "baby wipes"],
+    "priority": 4
+  },
+  {
+    "hsnCode": "9619",
+    "description": "Sanitary towels (pads) and tampons, napkins and napkin liners for babies and similar articles",
+    "gstRate": 12,
+    "categories": ["sanitary", "pad", "diaper", "tampon", "child care", "personal care", "hygiene"],
+    "keywords": ["whisper", "stayfree", "sofy", "carefree", "pampers", "huggies", "mamy poko", "sanitary pad", "baby diaper", "adult diaper", "friends diaper"],
+    "priority": 5
+  },
+  {
+    "hsnCode": "8506",
+    "description": "Primary cells and primary batteries",
+    "gstRate": 18,
+    "categories": ["battery", "cell", "electronics", "household"],
+    "keywords": ["duracell", "eveready", "nippo", "energizer", "aa battery", "aaa battery", "button cell"],
+    "priority": 5
+  },
+  {
+    "hsnCode": "8539",
+    "description": "Electric filament or discharge lamps, including sealed beam lamp units and ultra-violet or infra-red lamps; arc-lamps; light-emitting diode (LED) light sources",
+    "gstRate": 18,
+    "categories": ["bulb", "tube", "led", "lighting", "electronics", "household"],
+    "keywords": ["philips", "syska", "crompton", "havells", "bajaj", "wipro", "osram", "led bulb", "tubelight", "cfl", "halogen"],
+    "priority": 5
+  },
+  {
+    "hsnCode": "9608",
+    "description": "Ball point pens; felt tipped and other porous-tipped pens and markers; fountain pens, stylograph pens and other pens",
+    "gstRate": 18,
+    "categories": ["pen", "stationery", "marker"],
+    "keywords": ["cello", "reynolds", "parker", "luxor", "camlin", "apsara", "natraj", "ball pen", "gel pen", "marker pen", "highlighter"],
+    "priority": 4
+  },
+  {
+    "hsnCode": "4820",
+    "description": "Registers, account books, note books, order books, receipt books, letter pads, memorandum pads, diaries and similar articles, exercise books",
+    "gstRate": 18,
+    "categories": ["notebook", "diary", "stationery", "paper"],
+    "keywords": ["classmate", "navneet", "camlin", "notebook", "register", "diary", "drawing book", "writing pad"],
+    "priority": 4
+  },
+  {
+    "hsnCode": "0201",
+    "description": "Meat of bovine animals, fresh and chilled",
+    "gstRate": 0,
+    "categories": ["meat", "beef", "raw", "restaurant", "food"],
+    "keywords": ["beef", "buffalo", "bovine", "meat", "flesh", "steak"],
+    "priority": 3
+  },
+  {
+    "hsnCode": "0207",
+    "description": "Meat and edible offal, of the poultry heading 0105, fresh, chilled or frozen",
+    "gstRate": 0,
+    "categories": ["meat", "chicken", "poultry", "restaurant", "food"],
+    "keywords": ["chicken", "poultry", "duck", "turkey", "broiler"],
+    "priority": 3
+  },
+  {
+    "hsnCode": "0302",
+    "description": "Fish, fresh or chilled, excluding fish fillets and other fish meat",
+    "gstRate": 0,
+    "categories": ["fish", "seafood", "restaurant", "food"],
+    "keywords": ["fish", "salmon", "tuna", "prawns", "shrimp", "crab", "squid"],
+    "priority": 3
+  },
+  {
+    "hsnCode": "0701",
+    "description": "Potatoes, fresh or chilled",
+    "gstRate": 0,
+    "categories": ["vegetable", "produce", "restaurant", "food", "raw"],
+    "keywords": ["potato", "aloo", "potatoes"],
+    "priority": 3
+  },
+  {
+    "hsnCode": "0702",
+    "description": "Tomatoes, fresh or chilled",
+    "gstRate": 0,
+    "categories": ["vegetable", "produce", "restaurant", "food", "raw"],
+    "keywords": ["tomato", "tamatar", "tomatoes"],
+    "priority": 3
+  },
+  {
+    "hsnCode": "0703",
+    "description": "Onions, shallots, garlic, leeks and other alliaceous vegetables, fresh or chilled",
+    "gstRate": 0,
+    "categories": ["vegetable", "produce", "restaurant", "food", "raw"],
+    "keywords": ["onion", "garlic", "shallot", "leek", "pyaz", "lahsun"],
+    "priority": 3
+  },
+  {
+    "hsnCode": "0704",
+    "description": "Cabbages, cauliflowers, kohlrabi, kale and similar edible brassicas, fresh or chilled",
+    "gstRate": 0,
+    "categories": ["vegetable", "produce", "restaurant", "food", "raw"],
+    "keywords": ["cabbage", "cauliflower", "broccoli", "patta gobhi", "phool gobhi"],
+    "priority": 3
+  },
+  {
+    "hsnCode": "0803",
+    "description": "Bananas, including plantains, fresh or dried",
+    "gstRate": 0,
+    "categories": ["fruit", "produce", "restaurant", "food", "raw"],
+    "keywords": ["banana", "kela", "plantain"],
+    "priority": 3
+  },
+  {
+    "hsnCode": "0805",
+    "description": "Citrus fruit, fresh or dried",
+    "gstRate": 0,
+    "categories": ["fruit", "produce", "restaurant", "food", "raw"],
+    "keywords": ["orange", "lemon", "lime", "grapefruit", "santob", "nimbu"],
+    "priority": 3
+  },
+  {
+    "hsnCode": "0808",
+    "description": "Apples, pears and quinces, fresh",
+    "gstRate": 0,
+    "categories": ["fruit", "produce", "restaurant", "food", "raw"],
+    "keywords": ["apple", "pear", "seb", "nashpati"],
+    "priority": 3
+  },
+  {
+    "hsnCode": "0407",
+    "description": "Birds' eggs, in shell, fresh, preserved or cooked",
+    "gstRate": 0,
+    "categories": ["egg", "poultry", "restaurant", "food", "raw"],
+    "keywords": ["egg", "eggs", "anda"],
+    "priority": 3
+  }
+]

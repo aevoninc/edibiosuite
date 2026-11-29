@@ -1,0 +1,722 @@
+@import "tailwindcss";
+
+/* ─── Edibio Design System ────────────────────────────────────────────────────
+   Brand colors: Blue #4285F4 · Green #34A853 · Yellow #FBBC04 · Red #EA4335
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* ── Reset & Base ─────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #F8F9FA;
+  color: #1A1A2E;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
+}
+
+/* ── Three-Frame Layout ──────────────────────────────────────────────────────
+   Phone   : sidebar hidden, bottom nav visible
+   Tablet  : sidebar icon-only (60px), no bottom nav
+   Desktop : sidebar full (240px), no bottom nav
+*/
+
+:root {
+  --sidebar-w: 240px;
+  --sidebar-w-tablet: 64px;
+  --topbar-h: 60px;
+  --bottom-nav-h: 60px;
+
+  --blue: #4285F4;
+  --green: #34A853;
+  --yellow: #FBBC04;
+  --red: #EA4335;
+
+  --navy: #1A1A2E;
+  --gray-50: #F8F9FA;
+  --gray-100: #F1F3F5;
+  --gray-200: #E1E4E8;
+  --gray-400: #A0AEC0;
+  --gray-600: #718096;
+  --gray-800: #2D3748;
+
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.1);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+}
+
+/* ── Utility ───────────────────────────────────────────────────────────────── */
+@media (max-width: 639px) {
+  .mobile-hide {
+    display: none !important;
+  }
+}
+
+/* ── App shell ─────────────────────────────────────────────────────────────── */
+.app-shell {
+  display: flex;
+  min-height: 100dvh;
+  background: var(--gray-50);
+}
+
+/* Sidebar */
+.app-sidebar {
+  width: var(--sidebar-w);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 50;
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Main area */
+.app-main {
+  flex: 1;
+  margin-left: var(--sidebar-w);
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  overflow: hidden;
+  transition: margin-left 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Sidebar collapsed — desktop only */
+.sidebar-is-collapsed .app-main {
+  margin-left: 0;
+}
+
+/* Desktop toggle button — visible only on desktop */
+.desktop-sidebar-toggle {
+  display: flex;
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+
+/* Topbar */
+.app-topbar {
+  height: var(--topbar-h);
+  background: white;
+  border-bottom: 1px solid var(--gray-200);
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Content */
+.app-content {
+  flex: 1;
+  padding: 0;
+  overflow-y: auto;
+}
+
+/* Inner content padding — responsive */
+.app-content-inner {
+  padding: 24px;
+  min-height: 100%;
+}
+
+/* Bottom nav — hidden by default, shown on phones */
+.bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--bottom-nav-h);
+  background: white;
+  border-top: 1px solid var(--gray-200);
+  z-index: 50;
+  box-shadow: 0 -2px 16px rgba(0, 0, 0, 0.08);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255,255,255,0.95);
+}
+
+/* ── Breakpoints ────────────────────────────────────────────────────────────── */
+
+/* Phone < 640px */
+@media (max-width: 639px) {
+  .app-sidebar {
+    display: none !important;
+  }
+
+  .app-main {
+    margin-left: 0 !important;
+  }
+
+  .bottom-nav {
+    display: flex !important;
+  }
+
+  /* Content inner: use safe area + bottom nav clearance */
+  .app-content-inner {
+    padding: 12px 12px;
+    padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 16px);
+  }
+
+  .app-topbar {
+    padding: 0 14px;
+    height: 56px;
+  }
+
+  .desktop-table {
+    display: none !important;
+  }
+
+  .desktop-sidebar-toggle {
+    display: none !important;
+  }
+
+  .mobile-list {
+    display: block !important;
+  }
+
+  /* Better touch targets on mobile */
+  .btn {
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  .btn-sm {
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  /* Bigger inputs for fat fingers */
+  .e-input,
+  .e-select {
+    font-size: 16px; /* prevents iOS zoom on focus */
+    padding: 12px 12px;
+    min-height: 48px;
+  }
+
+  /* Card padding tighter on small screens */
+  .card {
+    border-radius: var(--radius-lg);
+  }
+
+  /* Smooth momentum scroll on content */
+  .app-content {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Table cells — tighter on phone */
+  .e-table th {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  .e-table td {
+    padding: 10px 10px;
+    font-size: 13px;
+  }
+
+  /* Modal fills screen bottom-up on mobile */
+  .modal-box {
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    max-height: 92dvh;
+  }
+}
+
+/* Tablet 640–1023px */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .app-sidebar {
+    width: var(--sidebar-w-tablet);
+  }
+
+  /* When not collapsed, push main content right by tablet sidebar width */
+  .app-main {
+    margin-left: var(--sidebar-w-tablet);
+  }
+
+  /* When collapsed, no margin offset */
+  .sidebar-is-collapsed .app-main {
+    margin-left: 0;
+  }
+
+  .sidebar-label-area {
+    display: none !important;
+  }
+
+  .sidebar-nav-item {
+    justify-content: center !important;
+  }
+}
+
+/* Tablet + Desktop (640px+) — hide bottom nav */
+@media (min-width: 640px) {
+  .bottom-nav {
+    display: none !important;
+  }
+
+  .app-content-inner {
+    padding-bottom: 24px;
+  }
+}
+
+/* ── Cards ────────────────────────────────────────────────────────────────── */
+.card {
+  background: white;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.15s, box-shadow 0.15s, transform 0.1s;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97) translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-blue {
+  background: var(--blue);
+  color: white;
+  box-shadow: 0 2px 8px rgba(66, 133, 244, 0.35);
+}
+
+.btn-blue:hover:not(:disabled) {
+  box-shadow: 0 4px 12px rgba(66, 133, 244, 0.45);
+  background: #3B78E7;
+}
+
+.btn-green {
+  background: var(--green);
+  color: white;
+  box-shadow: 0 2px 8px rgba(52, 168, 83, 0.35);
+}
+
+.btn-green:hover:not(:disabled) {
+  box-shadow: 0 4px 12px rgba(52, 168, 83, 0.45);
+  background: #2D964A;
+}
+
+.btn-red {
+  background: var(--red);
+  color: white;
+  box-shadow: 0 2px 8px rgba(234, 67, 53, 0.35);
+}
+
+.btn-red:hover:not(:disabled) {
+  box-shadow: 0 4px 12px rgba(234, 67, 53, 0.45);
+  background: #D93025;
+}
+
+.btn-yellow {
+  background: var(--yellow);
+  color: white;
+  box-shadow: 0 2px 8px rgba(251, 188, 4, 0.35);
+}
+
+.btn-outline {
+  background: white;
+  color: var(--gray-800);
+  border: 1.5px solid var(--gray-200);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-outline:hover:not(:disabled) {
+  border-color: var(--gray-400);
+  background: var(--gray-50);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--gray-600);
+  border: none;
+  box-shadow: none;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--gray-800);
+}
+
+.btn-icon {
+  padding: 8px;
+  border-radius: var(--radius-sm);
+}
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 12px;
+  border-radius: var(--radius-sm);
+}
+
+.btn-lg {
+  padding: 13px 20px;
+  font-size: 14px;
+  border-radius: var(--radius-md);
+}
+
+/* ── Inputs ──────────────────────────────────────────────────────────────── */
+.e-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: var(--navy);
+  background: white;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  appearance: none;
+}
+
+.e-input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.12);
+}
+
+.e-input::placeholder {
+  color: var(--gray-400);
+}
+
+.e-select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: var(--navy);
+  background: white;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23A0AEC0' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 32px;
+  transition: border-color 0.15s;
+}
+
+.e-select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.12);
+}
+
+/* ── Badges ──────────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.badge-green {
+  background: #E6F4EA;
+  color: #137333;
+}
+
+.badge-red {
+  background: #FCE8E6;
+  color: #C5221F;
+}
+
+.badge-yellow {
+  background: #FEF7E0;
+  color: #B06000;
+}
+
+.badge-blue {
+  background: #E8F0FE;
+  color: #1967D2;
+}
+
+.badge-gray {
+  background: #F1F3F5;
+  color: #4A5568;
+}
+
+/* ── Table ───────────────────────────────────────────────────────────────── */
+.e-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.e-table thead tr {
+  background: #FAFAFA;
+  border-bottom: 1.5px solid var(--gray-200);
+}
+
+.e-table th {
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gray-600);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.e-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--gray-100);
+  color: var(--gray-800);
+  vertical-align: middle;
+}
+
+.e-table tbody tr:hover {
+  background: var(--gray-50);
+}
+
+.e-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.desktop-table {
+  display: block;
+}
+
+.mobile-list {
+  display: none;
+}
+
+/* ── Modal ───────────────────────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+  animation: fadeIn 0.15s ease;
+}
+
+@media (min-width: 640px) {
+  .modal-overlay {
+    align-items: center;
+  }
+}
+
+.modal-box {
+  background: white;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-height: 90dvh;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.2s ease;
+}
+
+/* All direct div children of modal-box don't shrink (header/footer pinned) */
+.modal-box>div {
+  flex-shrink: 0;
+}
+
+/* Override for the scrollable body — this class makes a div scrollable inside the modal */
+.modal-scroll-body {
+  flex-shrink: 1 !important;
+  overflow-y: auto !important;
+}
+
+/* ── Animations ──────────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── Godown chip ─────────────────────────────────────────────────────────── */
+.godown-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #F1F3F5;
+  color: var(--gray-600);
+  border: 1.5px solid var(--gray-200);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.godown-chip.active,
+.godown-chip:hover {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+
+/* ── Company card ─────────────────────────────────────────────────────────── */
+.company-card {
+  background: white;
+  border-radius: var(--radius-xl);
+  border: 1.5px solid var(--gray-200);
+  box-shadow: var(--shadow-md);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-height: 200px;
+  justify-content: center;
+}
+
+.company-card:hover {
+  border-color: var(--blue);
+  box-shadow: 0 8px 32px rgba(66, 133, 244, 0.15);
+  transform: translateY(-2px);
+}
+
+.company-card-add {
+  border-style: dashed;
+}
+
+.company-card-add:hover {
+  border-color: var(--blue);
+  background: #F8FBFF;
+}
+
+/* ── Utility ─────────────────────────────────────────────────────────────── */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ── Print Styles ────────────────────────────────────────────────────────── */
+@media print {
+  @page {
+    margin: 0;
+  }
+
+  /* Reset height/overflow limitations for printing */
+  html,
+  body {
+    height: auto !important;
+    min-height: auto !important;
+    overflow: visible !important;
+    background: white !important;
+    margin: 0;
+    padding: 0;
+  }
+
+  .app-shell,
+  .app-main,
+  .app-content {
+    height: auto !important;
+    min-height: auto !important;
+    overflow: visible !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Hide sidebar and topbar universally during print */
+  .app-sidebar,
+  .app-topbar,
+  .bottom-nav {
+    display: none !important;
+  }
+}
