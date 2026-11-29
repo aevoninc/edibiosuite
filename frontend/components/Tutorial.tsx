@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
-import Joyride, { CallBackProps, STATUS, Step, TooltipRenderProps } from 'react-joyride';
+import { Joyride, EventData, STATUS, Step, TooltipRenderProps } from 'react-joyride';
 
 const TOTAL_STEPS = 11;
 
@@ -48,9 +48,9 @@ export default function Tutorial() {
         return () => window.removeEventListener('start-edibio-tutorial', handleStartTutorial);
     }, []);
 
-    const handleJoyrideCallback = (data: CallBackProps) => {
+    const handleJoyrideEvent = (data: EventData) => {
         const { status } = data;
-        if ([STATUS.FINISHED, STATUS.SKIPPED].includes(status as any)) {
+        if (status === STATUS.FINISHED || status === STATUS.SKIPPED) {
             setRun(false);
             localStorage.setItem('edibio_tutorial_completed', 'true');
         }
@@ -70,7 +70,7 @@ export default function Tutorial() {
                 </div>
             ),
             placement: 'center',
-            disableBeacon: true,
+            skipBeacon: true,
         },
         // 1 — Quick Billing
         {
@@ -215,16 +215,20 @@ export default function Tutorial() {
             steps={steps}
             run={run}
             continuous={true}
-            showSkipButton={true}
-            showProgress={false}
-            floaterProps={{ disableAnimation: false, styles: { floater: { filter: 'drop-shadow(0px 8px 24px rgba(0,0,0,0.12))' } } }}
             tooltipComponent={CustomTooltip}
-            styles={{
-                options: { zIndex: 10000, arrowColor: '#fff' },
-                spotlight: { borderRadius: 12 },
-                overlay: { backgroundColor: 'rgba(15, 23, 42, 0.6)', cursor: 'pointer' }
+            options={{
+                buttons: ['back', 'primary', 'skip'],
+                overlayColor: 'rgba(15, 23, 42, 0.6)',
+                showProgress: false,
+                spotlightRadius: 12,
+                zIndex: 10000,
             }}
-            callback={handleJoyrideCallback}
+            styles={{
+                floater: { filter: 'drop-shadow(0px 8px 24px rgba(0,0,0,0.12))' },
+                overlay: { cursor: 'pointer' },
+                spotlight: { rx: 12, ry: 12 },
+            }}
+            onEvent={handleJoyrideEvent}
         />
     );
 }
